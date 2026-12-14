@@ -13,19 +13,17 @@ de vezes que ela apareceu.
 
 palavras = ["python", "java", "python", "c", "python", "java", "ruby", "c"]
 
-contar_palavras = {}
-soma = 0
-for n, letra in enumerate(palavras):
-	if letra not in contar_palavras:
-		if palavras[n] == letra:
-			soma += 1
-		contar_palavras[letra] = contar_palavras[letra] + soma
-	else:
-		contar_palavras[letra] = soma
+def contar_palavras(lista):
+	palavra_dicionario = {}
+	for palavra in lista:
+		if palavra in palavra_dicionario:
+			palavra_dicionario[palavra] = palavra_dicionario[palavra] + 1
+		else:
+			palavra_dicionario[palavra] = 1
+	return palavra_dicionario
+		
 
-print(contar_palavras)
+print(contar_palavras(palavras))
 
 # Teste seu código:
-# resultado = contar_palavras(palavras)
-# print(resultado)
 # Saída esperada: {'python': 3, 'java': 2, 'c': 2, 'ruby': 1}
